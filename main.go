@@ -11,7 +11,7 @@ import (
 
 type model struct {
 	choices []string // Paths that we wanna go to
-	cursor  int      // which to-do list item our cursor is pointing at
+	cursor  int      // Which list item our cursor is pointing at
 }
 
 var finalSelected string
@@ -47,36 +47,25 @@ func initialModel() model {
 	}
 
 	return model{
-		// Our to-do list is a grocery list
 		choices: choices,
 	}
 }
 
 func (m model) Init() tea.Cmd {
-	// Just return `nil`, which means "no I/O right now, please."
 	return nil
 }
 
 func (m model) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
 	switch msg := msg.(type) {
-
-	// Is it a key press?
 	case tea.KeyMsg:
-
-		// Cool, what was the actual key pressed?
 		switch msg.String() {
 
-		// These keys should exit the program.
 		case "ctrl+c", "q", "esc":
 			return m, tea.Quit
-
-		// The "up" and "k" keys move the cursor up
 		case "up", "k":
 			if m.cursor > 0 {
 				m.cursor--
 			}
-
-		// The "down" and "j" keys move the cursor down
 		case "down", "j":
 			if m.cursor < len(m.choices)-1 {
 				m.cursor++
